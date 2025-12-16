@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Grievance Submission System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden><rect width="24" height="24" rx="4" fill="#0066CC"/></svg>
+        <div class="brand-text">
+          <h1>Grievance Portal</h1>
+          <small>Digital Grievance Submission System</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button data-nav="home" class="nav-btn active">Home</button>
+        <button data-nav="submit" class="nav-btn">Submit Complaint</button>
+        <button data-nav="list" class="nav-btn">View Complaints</button>
+        <button id="adminToggle" class="nav-btn">Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <!-- HOME -->
+    <section id="home" class="section active-section">
+      <div class="hero">
+        <div>
+          <h2>Submit grievances quickly and track progress</h2>
+          <p>Use this simple portal to lodge civic complaints — roads, electricity, water, sanitation and more.</p>
+          <div class="hero-actions">
+            <button data-nav="submit" class="btn primary">Submit Complaint</button>
+            <button data-nav="list" class="btn outline">View Complaints</button>
+          </div>
+        </div>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><rect width='100%' height='100%' fill='%23EEF6FF'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%230066CC' font-size='20'>Digital Grievance UI</text></svg>" alt="illustration" class="hero-art"/>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <h3>Easy Submission</h3>
+          <p>Simple form to lodge complaints with image preview.</p>
+        </div>
+        <div class="feature">
+          <h3>Client-side Storage</h3>
+          <p>Complaints stored in browser localStorage for demo purposes.</p>
+        </div>
+        <div class="feature">
+          <h3>Admin Mock</h3>
+          <p>Switch to admin mode to update status and delete records.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBMIT -->
+    <section id="submit" class="section">
+      <h2>Submit Complaint</h2>
+      <form id="complaintForm" class="card form-card" autocomplete="off">
+        <div class="form-row">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required />
+        </div>
+
+        <div class="form-row two-cols">
+          <div>
+            <label>Email</label>
+            <input type="email" id="email" name="email" placeholder="example@mail.com" />
+          </div>
+          <div>
+            <label>Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="9876543210" pattern="[0-9]{7,15}" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Category <span class="req">*</span></label>
+          <select id="category" required>
+            <option value="">-- Select Category --</option>
+            <option>Road / Pothole</option>
+            <option>Electricity</option>
+            <option>Water Supply</option>
+            <option>Sanitation</option>
+            <option>Public Safety</option>
+            <option>Corruption / Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Title <span class="req">*</span></label>
+          <input type="text" id="title" required placeholder="Short title of the complaint" />
+        </div>
+
+        <div class="form-row">
+          <label>Description <span class="req">*</span></label>
+          <textarea id="description" rows="4" required placeholder="Describe the issue in detail"></textarea>
+        </div>
+
+        <div class="form-row two-cols">
+          <div>
+            <label>Location</label>
+            <input id="location" placeholder="Area / Landmark" />
+          </div>
+          <div>
+            <label>Upload Image (optional)</label>
+            <input type="file" id="imageInput" accept="image/*" />
+          </div>
+        </div>
+
+        <div id="imagePreviewWrapper" class="form-row hidden">
+          <label>Image Preview</label>
+          <img id="imagePreview" alt="Preview" class="preview-img" />
+        </div>
+
+        <div class="form-row actions">
+          <button type="submit" class="btn primary">Submit Complaint</button>
+          <button type="reset" class="btn outline" id="resetForm">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- LIST -->
+    <section id="list" class="section">
+      <div class="list-header">
+        <h2>Submitted Complaints</h2>
+        <div class="controls">
+          <input id="searchInput" placeholder="Search by title, category, location..." />
+          <select id="statusFilter">
+            <option value="">All statuses</option>
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+          </select>
+          <select id="categoryFilter">
+            <option value="">All categories</option>
+            <option>Road / Pothole</option>
+            <option>Electricity</option>
+            <option>Water Supply</option>
+            <option>Sanitation</option>
+            <option>Public Safety</option>
+            <option>Corruption / Other</option>
+          </select>
+          <button id="clearFilters" class="btn outline">Clear</button>
+        </div>
+      </div>
+
+      <div id="cardsWrap" class="cards-grid">
+        <!-- cards render here -->
+      </div>
+
+      <div id="emptyState" class="empty hidden">
+        <p>No complaints submitted yet. Click <strong>Submit Complaint</strong> to add one.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- DETAILS / MODAL -->
+  <div id="detailModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div id="modalContent"></div>
+      <div class="modal-actions">
+        <select id="modalStatus">
+          <option>Pending</option>
+          <option>In Progress</option>
+          <option>Resolved</option>
+        </select>
+        <button id="saveStatus" class="btn primary">Save Status</button>
+        <button id="deleteComplaint" class="btn danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <small>© <span id="year"></span> Digital Grievance Submission System — Frontend Demo</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
